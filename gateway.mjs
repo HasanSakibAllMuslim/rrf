@@ -1,4 +1,4 @@
-import http from 'node:http';
+﻿import http from 'node:http';
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -74,7 +74,7 @@ const server = http.createServer((req, res) => {
 
   const dist = path.join(ROOT, 'dist');
   const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
-  const requested = path.resolve(dist, `.${urlPath}`);
+  const requested = urlPath === '/' ? path.join(dist, 'index.html') : path.resolve(dist, `.${urlPath}`);
   if (!requested.startsWith(dist + path.sep) && requested !== path.join(dist, 'index.html')) {
     res.writeHead(400); res.end('Bad request'); return;
   }
@@ -102,3 +102,4 @@ function shutdown() {
 }
 process.on('SIGTERM', shutdown);
 process.on('SIGINT', shutdown);
+
