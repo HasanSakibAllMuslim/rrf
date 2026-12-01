@@ -1,0 +1,27 @@
+@layer base {
+  :root {
+    --bg-canvas: #f7f9fc;
+    --bg-card: #ffffff;
+    --bg-surface-muted: #f0f4f8;
+    --color-primary: #167db5;
+    --color-primary-hover: #126999;
+    --color-accent: #87ceeb;
+    --color-text: #263445;
+    --color-text-muted: #5a6b7c;
+    --color-border: #e5eaf0;
+  }
+
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--color-text);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
